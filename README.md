@@ -48,7 +48,14 @@ sudo add-apt-repository ppa:apandada1/quickbib
 sudo apt update
 sudo apt install quickbib
 ```
-On Debian,you can download and install the prebuilt .deb package from the PPA (or, use Flatpak/Snap).
+On **Debian**,you can download and install the prebuilt .deb package from the PPA (or, use Flatpak/Snap).
+
+#### Fedora
+You can use our [official COPR](https://copr.fedorainfracloud.org/coprs/apandada1/QuickBib/)
+```
+sudo dnf copr enable apandada1/QuickBib 
+sudo dnf install quickbib
+```
 
 #### Arch Linux/EndeavourOS/Manjaro
 You can get it from the AUR
