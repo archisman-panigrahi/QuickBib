@@ -1,5 +1,5 @@
 name: quickbib
-version: '0.9.9'
+adopt-info: quickbib
 summary: "Quickly get BibTeX from a DOI"
 description: |
   QuickBib is a small cross-platform desktop app that retrieves the BibTeX
@@ -14,33 +14,19 @@ source-code: https://github.com/archisman-panigrahi/QuickBib
 issues: https://github.com/archisman-panigrahi/QuickBib/issues
 grade: stable
 confinement: strict
-base: core24
+base: core26
 compression: lzo
+icon: assets/icon/scalable/io.github.archisman_panigrahi.QuickBib.svg
 
 
 apps:
   quickbib:
     command: usr/bin/quickbib
     desktop: usr/share/applications/io.github.archisman_panigrahi.QuickBib.desktop
+    common-id: io.github.archisman_panigrahi.QuickBib
     environment:
       PYTHONPATH: $SNAP/usr/lib/python3/dist-packages:$PYTHONPATH
-      QT_QPA_PLATFORMTHEME: xdgdesktopportal
-      LD_LIBRARY_PATH: $SNAP/lxqt-support/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR:$LD_LIBRARY_PATH
-      QT_PLUGIN_PATH: $SNAP/lxqt-support/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/qt6/plugins:$QT_PLUGIN_PATH
     extensions: [kde-neon-6]
-
-plugs:
-  lxqt-support:
-    content: lxqt-support
-    interface: content
-    target: $SNAP/lxqt-support
-    default-provider: lxqt-support
-
-layout:
-  /usr/share/color-schemes:
-    symlink: $SNAP/lxqt-support/usr/share/color-schemes
-  /usr/share/Kvantum:
-    symlink: $SNAP/lxqt-support/usr/share/Kvantum
 
 package-repositories:
   - type: apt
@@ -59,23 +45,18 @@ parts:
       - python3-pyqt6
       - python3-bibtexparser
       - python3-pyparsing
-    override-build: |
+      - python3-requests
+    override-stage: |
       craftctl default
-      sed -e 's|Exec=quickbib %U|Exec=${SNAP}/usr/bin/quickbib %U|' -i  $CRAFT_PART_INSTALL/usr/share/applications/io.github.archisman_panigrahi.QuickBib.desktop
-      sed -e 's|Icon=io.github.archisman_panigrahi.QuickBib|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.archisman_panigrahi.QuickBib.svg|' -i  $CRAFT_PART_INSTALL/usr/share/applications/io.github.archisman_panigrahi.QuickBib.desktop
+      craftctl set version=$(dpkg-parsechangelog -l $CRAFT_PART_INSTALL/usr/share/doc/quickbib/changelog.*.gz -S Version | sed -e 's/^[0-9]*://' -e 's/-.*//')
     prime:
-      - usr/bin/doi2bib3
-      - usr/bin/quickbib
-      - usr/lib/python3/dist-packages/doi2bib3
-      - usr/lib/python3/dist-packages/PyQt6
-      - usr/lib/python3/dist-packages/bibtexparser
-      - usr/lib/python3/dist-packages/pyparsing
+      - usr/bin
+      - usr/lib/python3/dist-packages
       - usr/share/applications/io.github.archisman_panigrahi.QuickBib.desktop
-      - usr/share/doc/python3-doi2bib3
-      - usr/share/doc/quickbib
-      - usr/share/icons/hicolor/*/apps/io.github.archisman_panigrahi.QuickBib.svg
+      - usr/share/doc
+      - usr/share/icons/hicolor/*/apps/io.github.archisman_panigrahi.QuickBib*
       - usr/share/metainfo/io.github.archisman_panigrahi.QuickBib.metainfo.xml
-      - usr/share/python3/runtime.d/quickbib.rtupdate
+      - usr/share/python3
       - usr/share/quickbib
 
 lint:
