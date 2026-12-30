@@ -11,3 +11,4 @@ Keywords=bib;doi;doi2bib;doi2bib3;latex;tex;
 Categories=Office;Education;Utility;
 StartupNotify=true
 MimeType=application/x-bibtex;
+X-Purism-FormFactor=Workstation;Mobile;
