@@ -1,7 +1,8 @@
+%undefine _disable_source_fetch
 %global doi2bib3_version 1.8.5
 
 Name:           quickbib
-Version:        0.9.9
+Version:        1.0.0
 Release:        1%{?dist}
 Summary:        Quickly generate BibTeX entries from DOIs and arXiv IDs
 

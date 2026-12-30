@@ -86,4 +86,10 @@ if [ -f AUR/PKGBUILD ]; then
     echo "Updated AUR/PKGBUILD"
 fi
 
+# 8. Update rpm/quickbib.spec
+if [ -f rpm/quickbib.spec ]; then
+    sed -i "s/^Version:.*/Version:        $NEW_VERSION/" rpm/quickbib.spec
+    echo "Updated rpm/quickbib.spec"
+fi
+
 echo "All done. Version updated to $NEW_VERSION."
