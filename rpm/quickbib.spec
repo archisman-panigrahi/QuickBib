@@ -1,4 +1,4 @@
-%global doi2bib3_version 1.8.1
+%global doi2bib3_version 1.8.5
 
 Name:           quickbib
 Version:        0.9.9
@@ -10,7 +10,7 @@ URL:            https://github.com/archisman-panigrahi/QuickBib
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/quickbib-%{version}.tar.gz
 # doi2bib3 is only published on PyPI, so build it here as a subpackage that
 # provides the python3-doi2bib3 runtime dependency required by QuickBib.
-Source1:        https://files.pythonhosted.org/packages/b0/09/a6b12411cd15e941616febeaf90ca7e31ed10144bb9778d409e49c88db35/doi2bib3-%{doi2bib3_version}.tar.gz
+Source1:        https://files.pythonhosted.org/packages/d3/30/e60695410903e5cb99d8d4bb6d605ed4abea48b3b0d11ccee265a1e05acb/doi2bib3-1.8.5.tar.gz
 
 BuildArch:      noarch
 BuildRequires:  gcc

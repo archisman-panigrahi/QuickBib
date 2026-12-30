@@ -1,4 +1,4 @@
-project('quickbib', 'c', version : '0.9.9')
+project('quickbib', 'c', version : '1.0.0')
 
 # Install python source files (copied as-is)
 # Install the top-level entrypoint script that bootstraps the app (keeps
